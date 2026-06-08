@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gửi người anh yêu nhất ❤️</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Comfortaa:wght@400;600;700&family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Heart Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Music Controller (Floating top right) -->
+  <div class="music-controller" id="music-btn" title="Bật/Tắt nhạc">
+    <div class="music-icon paused"></div>
+    <audio id="bg-music" loop>
+      <source src="https://upload.wikimedia.org/wikipedia/commons/5/54/Gymnopedie_No._1_%28Satie%29_-_Piano_Solo.mp3" type="audio/mp3">
+      Trình duyệt của bạn không hỗ trợ phát âm thanh.
+    </audio>
+  </div>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- Screen 1: Intro (The Letter Envelope) -->
+    <section id="screen-intro" class="screen active">
+      <div class="envelope-wrapper">
+        <div class="envelope">
+          <div class="flap"></div>
+          <div class="pocket"></div>
+          <div class="letter-inside">
+            <span class="letter-text">Sorry...</span>
+          </div>
+          <div class="heart-seal">❤️</div>
+        </div>
+      </div>
+      <div class="intro-actions">
+        <h1 class="intro-title">Anh có một bức thư dành cho em...</h1>
+        <button id="btn-open-envelope" class="btn btn-primary btn-pulse">
+          Mở thư gửi Công Chúa 💌
+        </button>
+      </div>
+    </section>
+
+    <!-- Screen 2: Apology Message & Interaction -->
+    <section id="screen-apology" class="screen">
+      <div class="card glass-card scrollable-card">
+        <div class="card-image-container">
+          <img src="assets/apology_couple_chibi.png" alt="Apology Chibi" class="card-img">
+        </div>
+        <div class="card-content">
+          <h2 class="letter-header">Gửi em bé của anh,</h2>
+          <div class="typewriter-container">
+            <p id="apology-text" class="handwritten-text"></p>
+          </div>
+          
+          <div id="choice-area" class="choice-container hide">
+            <p class="question-text">Em có chịu tha thứ cho anh không? 🥺</p>
+            <div class="btn-group">
+              <button id="btn-yes" class="btn btn-success">Dạ có, tha thứ luôn! 🥰</button>
+              <button id="btn-no" class="btn btn-danger">Không bao giờ! 😡</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3: Happy Ending -->
+    <section id="screen-happy" class="screen">
+      <div class="card glass-card ending-card">
+        <div class="card-image-container">
+          <img src="assets/happy_couple_chibi.png" alt="Happy Hug Chibi" class="card-img pulse-img">
+        </div>
+        <div class="card-content text-center">
+          <h2 class="happy-title">Yêuuu em nhất trên đời! 🎉</h2>
+          <p class="happy-text handwritten-text">
+            Cảm ơn bé cưng đã luôn bao dung cho những lúc anh vụng về. Anh hứa từ nay sẽ ngoan hơn, biết lắng nghe và chiều chuộng em nhiều hơn nữa! 
+          </p>
+          <div class="love-promise">
+            <span>❤️ Hứa danh dự đó nha! ❤️</span>
+          </div>
+          <div class="action-footer">
+            <button id="btn-restart" class="btn btn-secondary">Xem lại từ đầu 🔄</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Canvas for Heart Confetti Explosion -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
