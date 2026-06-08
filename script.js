@@ -222,13 +222,15 @@ const btnNo = document.getElementById('btn-no');
 const btnRestart = document.getElementById('btn-restart');
 
 // Letter Content
-const letterText = `Chào Công Chúa của anh... 💖
+const letterText = `Chào cậu... 💖
 
-Anh viết những dòng này vì muốn gửi tới em lời xin lỗi chân thành nhất. Mấy ngày qua anh đã làm em phải buồn phiền và giận hờn, trong lòng anh cảm thấy bứt rứt và nhớ em nhiều lắm. 🥺
+Tớ viết những dòng này vì muốn gửi tới cậu lời xin lỗi chân thành nhất. Mấy ngày qua tớ lỡ làm cậu phiền lòng hoặc giận dỗi, trong lòng tớ cảm thấy bứt rứt lắm. 🥺
 
-Anh biết bản thân mình nhiều lúc còn vô tâm, cứng đầu và chưa thấu hiểu hết cảm xúc của em. Anh hứa từ nay sẽ ngoan hơn, luôn để ý cảm nhận của em và biết cách sửa đổi những điểm chưa tốt.
+Tớ biết mình đôi lúc còn nói năng vụng về hoặc chưa khéo léo. Tớ rất trân trọng khoảng thời gian tụi mình trò chuyện, nên tớ thực sự không muốn làm cậu buồn chút nào cả.
 
-Đừng giận anh nữa nhé, cười một cái cho anh xem nào! 🥰`;
+Đừng giận tớ nữa nhé, cười một cái cho tớ xem nào! 🥰
+
+- from antd63 -`;
 
 // Opening the envelope & Transitioning to Apology screen
 function handleEnvelopeOpen() {
@@ -287,14 +289,19 @@ function startTypewriter(text) {
 let yesScale = 1;
 
 function moveNoButton() {
-  // Check if mobile or desktop size to restrict range safely
-  const isMobile = window.innerWidth <= 480;
-  const padding = 20;
+  const padding = 30;
 
-  // Make the No button absolute/fixed so it can move anywhere
+  // Make the No button fixed, but initialize its coordinates first to prevent jumping from the layout flow
   if (btnNo.style.position !== 'fixed') {
+    const rect = btnNo.getBoundingClientRect();
+    btnNo.style.left = `${rect.left}px`;
+    btnNo.style.top = `${rect.top}px`;
     btnNo.style.position = 'fixed';
     btnNo.style.zIndex = '1000';
+    btnNo.style.margin = '0';
+    
+    // Force DOM reflow to make the transition apply on the next coordinate change
+    btnNo.offsetHeight;
   }
 
   const btnWidth = btnNo.offsetWidth;
@@ -309,7 +316,7 @@ function moveNoButton() {
   btnNo.style.left = `${randomX}px`;
   btnNo.style.top = `${randomY}px`;
 
-  // Scale up the Yes button
+  // Scale up the Yes button smoothly
   yesScale += 0.25;
   btnYes.style.transform = `scale(${yesScale})`;
   // Add a slight rotation for cute bounce look
@@ -318,7 +325,7 @@ function moveNoButton() {
   
   // Caps growth to avoid taking over entire screen entirely, but lets it get big
   if (yesScale > 3) {
-    btnYes.innerHTML = "Em BẮT BUỘC phải tha lỗi cho anh! 😚💕";
+    btnYes.innerHTML = "Cậu BẮT BUỘC phải tha thứ cho tớ! 😚💕";
   }
 }
 
@@ -378,12 +385,13 @@ btnRestart.addEventListener('click', () => {
   btnNo.style.left = '';
   btnNo.style.top = '';
   btnNo.style.zIndex = '';
+  btnNo.style.margin = '';
 
   // Restore Yes button scale and text
   yesScale = 1;
   btnYes.style.transform = 'scale(1)';
   btnYes.style.fontSize = '0.95rem';
-  btnYes.innerHTML = "Dạ có, tha thứ luôn! 🥰";
+  btnYes.innerHTML = "Đồng ý luôn! 🥰";
 
   // Clean confetti canvas
   confettis = [];
