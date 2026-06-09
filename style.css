@@ -137,15 +137,15 @@ body {
   position: relative;
   width: 280px;
   height: 180px;
-  background-color: #ff9aa2;
-  border-radius: 0 0 10px 10px;
-  box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+  background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 15px 35px rgba(255, 117, 140, 0.35), 0 5px 15px rgba(0, 0, 0, 0.1);
   cursor: pointer;
-  transition: transform 0.5s ease;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .envelope:hover {
-  transform: translateY(-5px) scale(1.03);
+  transform: translateY(-8px) scale(1.04);
 }
 
 .flap {
@@ -156,8 +156,8 @@ body {
   height: 0;
   border-left: 140px solid transparent;
   border-right: 140px solid transparent;
-  border-top: 100px solid #ff7b90;
-  border-radius: 10px 10px 0 0;
+  border-top: 100px solid #ff5e7e;
+  border-radius: 12px 12px 0 0;
   transform-origin: top;
   z-index: 3;
   transition: transform 0.5s ease-in-out, border-top-color 0.5s;
@@ -166,7 +166,7 @@ body {
 .envelope.open .flap {
   transform: rotateX(180deg);
   z-index: 1;
-  border-top-color: #ff9aa2;
+  border-top-color: #ff758c;
 }
 
 .pocket {
@@ -175,11 +175,11 @@ body {
   left: 0;
   width: 100%;
   height: 110px;
-  background-color: #ff859d;
-  border-radius: 0 0 10px 10px;
+  background: linear-gradient(to top, #ff6584, #ff7b90);
+  border-radius: 0 0 12px 12px;
   z-index: 2;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.2), 0 -2px 10px rgba(0, 0, 0, 0.02);
 }
 
 .letter-inside {
@@ -188,27 +188,31 @@ body {
   left: 15px;
   width: 250px;
   height: 140px;
-  background-color: #fff;
+  background: #fffdf9;
+  border: 2px solid #ffccd5;
   border-radius: 8px;
   z-index: 1;
-  transition: transform 0.6s ease-in-out;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  background-image: radial-gradient(rgba(255, 182, 193, 0.2) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
 }
 
 .envelope.open .letter-inside {
-  transform: translateY(-70px);
+  transform: translateY(-75px);
   z-index: 2;
 }
 
 .letter-text {
-  font-family: 'Caveat', cursive;
-  font-size: 2.2rem;
-  color: #ff5e7e;
+  font-family: 'Itim', cursive;
+  font-size: 2.3rem;
+  color: #ff4d6d;
   letter-spacing: 2px;
   font-weight: bold;
+  text-shadow: 0 2px 4px rgba(255, 182, 193, 0.3);
 }
 
 .heart-seal {
@@ -216,15 +220,31 @@ body {
   top: 80px;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 2.2rem;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff4d6d 0%, #c9184a 100%);
+  border: 2px solid #ffccd5;
+  box-shadow: 0 6px 15px rgba(197, 24, 74, 0.4), 
+              inset 0 2px 4px rgba(255, 255, 255, 0.4), 
+              inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
   z-index: 4;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.1));
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.envelope:hover .heart-seal {
+  transform: translate(-50%, -50%) scale(1.15) rotate(10deg);
+  box-shadow: 0 8px 20px rgba(197, 24, 74, 0.5);
 }
 
 .envelope.open .heart-seal {
   opacity: 0;
-  transform: translate(-50%, -100%) scale(0);
+  transform: translate(-50%, -120%) scale(0);
 }
 
 .intro-title {
@@ -238,16 +258,29 @@ body {
 
 /* Glassmorphism Cards */
 .card {
-  background: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-radius: 24px;
-  border: 1.5px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 8px 32px 0 rgba(255, 154, 162, 0.2);
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 35px 0 rgba(255, 154, 162, 0.25);
   width: 100%;
   max-width: 460px;
-  padding: 24px;
+  padding: 16px; /* reduced outer padding for nested border effect */
   box-sizing: border-box;
+  max-height: 82vh; /* Prevent overflowing viewport height on all devices */
+  overflow-y: auto; /* Scroll internally if content is too tall */
+  display: flex;
+  flex-direction: column;
+}
+
+.card-content {
+  background: #fffdfc;
+  border-radius: 16px;
+  padding: 24px;
+  border: 1.5px double #ffb3c1; /* Beautiful double pink border for letter stationery look */
+  box-shadow: inset 0 0 25px rgba(255, 182, 193, 0.15), 0 4px 15px rgba(0, 0, 0, 0.02);
+  position: relative;
 }
 
 .scrollable-card {
@@ -257,19 +290,33 @@ body {
   overflow-y: auto;
 }
 
-/* Custom Webkit scrollbar for glass card */
-.scrollable-card::-webkit-scrollbar {
+/* Beautiful Custom Scrollbar for all cards */
+.card {
+  scrollbar-width: thin;
+  scrollbar-color: #ff7b90 rgba(255, 255, 255, 0.05);
+}
+
+.card::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
-.scrollable-card::-webkit-scrollbar-track {
-  background: transparent;
-}
-.scrollable-card::-webkit-scrollbar-thumb {
-  background: rgba(255, 94, 126, 0.3);
+
+.card::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 10px;
+  margin: 8px 0;
 }
-.scrollable-card::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 94, 126, 0.6);
+
+.card::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff9aa2 0%, #ff5e7e 100%);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 4px rgba(255, 94, 126, 0.15);
+}
+
+.card::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff7b90 0%, #ff4066 100%);
+  box-shadow: 0 2px 6px rgba(255, 94, 126, 0.3);
 }
 
 /* Image container inside card */
@@ -301,7 +348,7 @@ body {
 
 /* Content details */
 .letter-header {
-  font-family: 'Caveat', cursive;
+  font-family: 'Itim', cursive;
   font-size: 1.8rem;
   color: #ff5e7e;
   margin-bottom: 12px;
@@ -314,7 +361,7 @@ body {
 }
 
 .handwritten-text {
-  font-family: 'Caveat', cursive;
+  font-family: 'Patrick Hand', cursive;
   font-size: 1.55rem;
   line-height: 1.6;
   color: #5d4a51;
@@ -423,6 +470,44 @@ body {
 /* Happy Screen Styles */
 .ending-card {
   animation: happyCardEntrance 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center;
+  text-align: center;
+}
+
+.ending-card .card-image-container {
+  display: none !important; /* Temporarily hide Doraemon image as requested */
+}
+
+.ending-card .card-content {
+  width: 100% !important;
+  padding: 32px 24px !important;
+  text-align: center !important;
+}
+
+.ending-card .text-center {
+  text-align: center !important;
+}
+
+.ending-card .action-footer {
+  justify-content: center !important;
+}
+
+/* Pulsating Heart Icon Animation */
+.ending-heart-icon {
+  font-size: 3.5rem;
+  margin-bottom: 15px;
+  animation: heartBeat 1.2s infinite;
+  display: inline-block;
+}
+
+@keyframes heartBeat {
+  0% { transform: scale(1); }
+  14% { transform: scale(1.15); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.15); }
+  70% { transform: scale(1); }
 }
 
 @keyframes happyCardEntrance {
@@ -473,8 +558,15 @@ body {
   body {
     padding: 10px;
   }
+  .app-container {
+    padding: 10px;
+  }
   .card {
     padding: 16px;
+    max-height: 82vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
   }
   .handwritten-text {
     font-size: 1.35rem;
@@ -510,6 +602,78 @@ body {
   }
 }
 
+/* Small mobile screen responsive fixes (e.g. iPhone SE) */
+@media (max-width: 360px) {
+  body {
+    padding: 5px;
+  }
+  .app-container {
+    padding: 8px;
+  }
+  .card {
+    padding: 12px;
+    max-height: 80vh;
+  }
+  .card-content {
+    padding: 16px;
+  }
+  .handwritten-text {
+    font-size: 1.25rem;
+  }
+  .envelope {
+    width: 220px;
+    height: 140px;
+  }
+  .envelope-wrapper {
+    height: 180px;
+    margin-bottom: 1rem;
+  }
+  .flap {
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-top: 80px solid #ff7b90;
+  }
+  .letter-inside {
+    width: 190px;
+    height: 110px;
+  }
+  .letter-text {
+    font-size: 1.5rem;
+  }
+  .heart-seal {
+    width: 42px;
+    height: 42px;
+    top: 70px;
+    font-size: 1.2rem;
+  }
+  .intro-title {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+  }
+  .btn-open-envelope {
+    font-size: 0.9rem;
+    padding: 10px 20px;
+  }
+  .question-text {
+    font-size: 1rem;
+    margin-bottom: 15px;
+  }
+  .btn-group {
+    min-height: 80px;
+    gap: 8px;
+  }
+  .btn {
+    padding: 10px 18px;
+    font-size: 0.85rem;
+  }
+  .happy-title {
+    font-size: 1.4rem;
+  }
+  .happy-text {
+    font-size: 1.25rem;
+  }
+}
+
 .author-tag {
   font-size: 0.9rem;
   color: rgba(140, 91, 110, 0.6);
@@ -525,3 +689,163 @@ body {
   margin-top: 5px;
   margin-bottom: 15px;
 }
+
+/* Desktop / PC Layout Enhancements */
+@media (min-width: 769px) {
+  body {
+    padding: 40px;
+  }
+
+  .app-container {
+    max-width: 800px;
+  }
+
+  /* Scale up the envelope for a more impressive intro */
+  .envelope-wrapper {
+    height: 320px;
+    margin-bottom: 3rem;
+  }
+
+  .envelope {
+    width: 380px;
+    height: 240px;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .flap {
+    border-left: 190px solid transparent;
+    border-right: 190px solid transparent;
+    border-top: 130px solid #ff5e7e;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .envelope.open .flap {
+    border-top-color: #ff758c;
+  }
+
+  .pocket {
+    height: 150px;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .letter-inside {
+    width: 340px;
+    height: 190px;
+    bottom: 12px;
+    left: 20px;
+    border-radius: 12px;
+  }
+
+  .letter-text {
+    font-size: 3rem;
+    letter-spacing: 3px;
+  }
+
+  .heart-seal {
+    width: 70px;
+    height: 70px;
+    top: 110px;
+    font-size: 2.2rem;
+  }
+
+  .intro-title {
+    font-size: 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .btn-open-envelope {
+    font-size: 1.15rem;
+    padding: 14px 36px;
+  }
+
+  /* Make the apology card more spacious and readable on PC */
+  .card {
+    max-width: 580px;
+    padding: 24px;
+    border-radius: 32px;
+  }
+
+  .card-content {
+    padding: 36px;
+    border-radius: 20px;
+  }
+
+  .scrollable-card {
+    max-height: 80vh;
+  }
+
+  .letter-header {
+    font-size: 2.3rem;
+    margin-bottom: 18px;
+  }
+
+  .handwritten-text {
+    font-size: 1.75rem;
+    line-height: 1.7;
+  }
+
+  .choice-container {
+    padding-top: 25px;
+  }
+
+  .question-text {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+  }
+
+  .btn-group {
+    gap: 25px;
+    min-height: 60px;
+  }
+
+  .btn {
+    font-size: 1.1rem;
+    padding: 14px 32px;
+  }
+
+  /* Happy Ending Screen Enhancements */
+  .ending-card {
+    max-width: 500px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    padding: 28px;
+    text-align: center;
+  }
+
+  .ending-card .card-image-container {
+    display: none !important;
+  }
+
+  .ending-card .card-content {
+    width: 100% !important;
+    padding: 32px !important;
+    text-align: center !important;
+  }
+
+  .ending-card .text-center {
+    text-align: center !important;
+  }
+
+  .ending-card .action-footer {
+    justify-content: center !important;
+    margin-top: 20px;
+  }
+
+  .happy-title {
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+
+  .happy-text {
+    font-size: 1.65rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .love-promise {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+  }
+}
+

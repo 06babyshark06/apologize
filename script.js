@@ -1,4 +1,4 @@
-const WEB3FORMS_ACCESS_KEY = "bf8ff39f-2dd2-437c-b61e-c147cb6edc1d";
+// const WEB3FORMS_ACCESS_KEY = "bf8ff39f-2dd2-437c-b61e-c147cb6edc1d";
 
 // --- Background Heart Floating Animation ---
 const canvas = document.getElementById('bg-canvas');
@@ -291,8 +291,25 @@ function startTypewriter(text) {
       // Reveal Choice Area smoothly
       choiceArea.classList.remove('hide');
       choiceArea.style.opacity = 0;
+      const card = apologyTextEl.closest('.scrollable-card');
       setTimeout(() => {
         choiceArea.style.opacity = 1;
+        
+        // Scroll to the bottom smoothly to show the buttons automatically!
+        if (card) {
+          // Attempt to scroll target element into view first
+          setTimeout(() => {
+            choiceArea.scrollIntoView({ behavior: 'smooth', block: 'end' });
+          }, 50);
+
+          // Backup scroll to the absolute bottom + extra padding to ensure comfort on all viewports
+          setTimeout(() => {
+            card.scrollTo({
+              top: card.scrollHeight + 150,
+              behavior: 'smooth'
+            });
+          }, 150);
+        }
       }, 50);
     }
   }, 55); // Speed of typing (55ms per char)
@@ -419,6 +436,13 @@ btnYes.addEventListener('click', () => {
   screenApology.classList.remove('active');
   screenHappy.classList.add('active');
   
+  // Hide the No button immediately since it was appended to document.body
+  btnNo.style.display = 'none';
+  btnNo.style.opacity = '0';
+  btnNo.style.visibility = 'hidden';
+  btnNo.style.pointerEvents = 'none';
+  btnNo.classList.add('hide');
+  
   // Gửi email thông báo ngầm
   sendEmailNotification();
   
@@ -475,6 +499,9 @@ btnRestart.addEventListener('click', () => {
   btnNo.style.opacity = '';
   btnNo.style.transform = '';
   btnNo.style.pointerEvents = '';
+  btnNo.style.display = '';
+  btnNo.style.visibility = '';
+  btnNo.classList.remove('hide');
 
   // Restore Yes button scale and text
   yesScale = 1;
