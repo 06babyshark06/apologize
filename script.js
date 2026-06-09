@@ -1,4 +1,4 @@
-// const WEB3FORMS_ACCESS_KEY = "bf8ff39f-2dd2-437c-b61e-c147cb6edc1d";
+const WEB3FORMS_ACCESS_KEY = "bf8ff39f-2dd2-437c-b61e-c147cb6edc1d";
 
 // --- Background Heart Floating Animation ---
 const canvas = document.getElementById('bg-canvas');
@@ -180,6 +180,8 @@ function animateConfetti() {
 const musicBtn = document.getElementById('music-btn');
 const musicIcon = musicBtn.querySelector('.music-icon');
 const bgMusic = document.getElementById('bg-music');
+
+bgMusic.volume = 0.36;
 
 let musicStarted = false;
 
