@@ -205,6 +205,18 @@ function pauseMusic() {
 
 musicBtn.addEventListener('click', toggleMusic);
 
+// Play music on load if possible
+window.addEventListener('DOMContentLoaded', () => {
+  playMusic();
+});
+
+// Fallback: play on first click anywhere on document
+document.addEventListener('click', () => {
+  if (!musicStarted) {
+    playMusic();
+  }
+}, { once: true });
+
 
 // --- Flow and Screens Logic ---
 
@@ -284,15 +296,16 @@ function startTypewriter(text) {
   }, 55); // Speed of typing (55ms per char)
 }
 
-
 // --- Escape "No" Button Interaction ---
 let yesScale = 1;
+let noCount = 0;
 
 function moveNoButton() {
+  noCount++;
   const padding = 30;
 
-  // Make the No button fixed, but initialize its coordinates first to prevent jumping from the layout flow
-  if (btnNo.style.position !== 'fixed') {
+  // Move the No button to body to escape the card's backdrop-filter stacking context and prevent card scrollbars
+  if (btnNo.parentElement !== document.body) {
     const rect = btnNo.getBoundingClientRect();
     btnNo.style.left = `${rect.left}px`;
     btnNo.style.top = `${rect.top}px`;
@@ -300,8 +313,27 @@ function moveNoButton() {
     btnNo.style.zIndex = '1000';
     btnNo.style.margin = '0';
     
+    document.body.appendChild(btnNo);
+    
     // Force DOM reflow to make the transition apply on the next coordinate change
     btnNo.offsetHeight;
+  }
+
+  // On the 5th hover, glide behind the Yes button and fade away
+  if (noCount >= 5) {
+    const yesRect = btnYes.getBoundingClientRect();
+    
+    // Center alignment coordinates
+    const targetX = yesRect.left + (btnYes.offsetWidth - btnNo.offsetWidth) / 2;
+    const targetY = yesRect.top + (btnYes.offsetHeight - btnNo.offsetHeight) / 2;
+    
+    btnNo.style.zIndex = '1'; // Under the Yes button (z-index: 10)
+    btnNo.style.left = `${targetX}px`;
+    btnNo.style.top = `${targetY}px`;
+    btnNo.style.opacity = '0';
+    btnNo.style.transform = 'scale(0.1)';
+    btnNo.style.pointerEvents = 'none'; // Prevent further hover triggers
+    return;
   }
 
   const btnWidth = btnNo.offsetWidth;
@@ -310,8 +342,19 @@ function moveNoButton() {
   const maxX = window.innerWidth - btnWidth - padding;
   const maxY = window.innerHeight - btnHeight - padding;
 
-  const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
-  const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+  let randomX = padding;
+  if (maxX > padding) {
+    randomX = Math.floor(Math.random() * (maxX - padding)) + padding;
+  } else if (window.innerWidth > btnWidth) {
+    randomX = Math.max(0, (window.innerWidth - btnWidth) / 2);
+  }
+
+  let randomY = padding;
+  if (maxY > padding) {
+    randomY = Math.floor(Math.random() * (maxY - padding)) + padding;
+  } else if (window.innerHeight > btnHeight) {
+    randomY = Math.max(0, (window.innerHeight - btnHeight) / 2);
+  }
 
   btnNo.style.left = `${randomX}px`;
   btnNo.style.top = `${randomY}px`;
@@ -325,7 +368,7 @@ function moveNoButton() {
   
   // Caps growth to avoid taking over entire screen entirely, but lets it get big
   if (yesScale > 3) {
-    btnYes.innerHTML = "Cậu BẮT BUỘC phải tha thứ cho tớ! 😚💕";
+    btnYes.innerHTML = "Tin anh nhé 😚💕";
   }
 }
 
@@ -381,11 +424,19 @@ btnRestart.addEventListener('click', () => {
   choiceArea.classList.add('hide');
 
   // Restore No button back to flex group flow
+  noCount = 0;
+  const btnGroup = document.querySelector('.btn-group');
+  if (btnGroup) {
+    btnGroup.appendChild(btnNo);
+  }
   btnNo.style.position = '';
   btnNo.style.left = '';
   btnNo.style.top = '';
   btnNo.style.zIndex = '';
   btnNo.style.margin = '';
+  btnNo.style.opacity = '';
+  btnNo.style.transform = '';
+  btnNo.style.pointerEvents = '';
 
   // Restore Yes button scale and text
   yesScale = 1;
