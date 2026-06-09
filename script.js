@@ -1,3 +1,5 @@
+const WEB3FORMS_ACCESS_KEY = "bf8ff39f-2dd2-437c-b61e-c147cb6edc1d";
+
 // --- Background Heart Floating Animation ---
 const canvas = document.getElementById('bg-canvas');
 const ctx = canvas.getContext('2d');
@@ -379,10 +381,46 @@ btnNo.addEventListener('touchstart', (e) => {
 });
 
 
+// --- Web3Forms Email Notification helper ---
+function sendEmailNotification() {
+  if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === "YOUR_ACCESS_KEY_HERE") {
+    console.log("Web3Forms Access Key chưa được cấu hình. Bỏ qua gửi email.");
+    return;
+  }
+
+  fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    body: JSON.stringify({
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: "❤️ Hà Minh Châu đã đồng ý tin tưởng bạn! ❤️",
+      from_name: "Thư Xin Lỗi",
+      message: `Tin vui từ trang web xin lỗi! 🎉\n\nHà Minh Châu đã bấm nút "Đồng ý luôn! 🥰" lúc ${new Date().toLocaleString('vi-VN')}!\n\nHãy nhanh chóng nhắn tin hoặc gọi điện cho cô ấy nhé! 😉`
+    })
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.success) {
+      console.log("Gửi email thông báo qua Web3Forms thành công!");
+    } else {
+      console.error("Gửi email qua Web3Forms thất bại:", data.message);
+    }
+  })
+  .catch(error => {
+    console.error("Lỗi khi kết nối Web3Forms API:", error);
+  });
+}
+
 // --- Happy Ending Transition ---
 btnYes.addEventListener('click', () => {
   screenApology.classList.remove('active');
   screenHappy.classList.add('active');
+  
+  // Gửi email thông báo ngầm
+  sendEmailNotification();
   
   // Make the music sound happier/play if paused
   if (bgMusic.paused) {
@@ -442,7 +480,7 @@ btnRestart.addEventListener('click', () => {
   yesScale = 1;
   btnYes.style.transform = 'scale(1)';
   btnYes.style.fontSize = '0.95rem';
-  btnYes.innerHTML = "Đồng ý luôn! 🥰";
+  btnYes.innerHTML = "Có! 🥰";
 
   // Clean confetti canvas
   confettis = [];
